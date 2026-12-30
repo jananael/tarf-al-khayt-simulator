@@ -63,7 +63,7 @@ button{font-family:inherit;cursor:pointer}
 .coach h2{margin:2px 0 8px;font-size:20px;line-height:1.35}
 .coach p{margin:0 0 10px;color:var(--ink-soft)}
 .coach .todo{background:var(--cream-soft);border:1px dashed var(--border);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;margin:10px 0}
-.coach .todo::before{content:"👈 ";}
+
 .thread{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;margin:0 0 6px 4px}
 .t-owner{background:var(--maroon-light);color:var(--maroon)}
 .t-where{background:var(--info-bg);color:var(--info)}
@@ -233,7 +233,7 @@ body.welcoming{overflow:hidden}
   <div class="w-inner">
     <img class="w-logo" src="logo.jpg" alt="طرف الخيط — Tarf Al-Khayt">
     <svg class="w-thread" viewBox="0 0 260 36" aria-hidden="true"><path d="M8 18 C 50 -4, 80 40, 125 18 S 200 -4, 244 18"/><circle cx="248" cy="18" r="4.5"/></svg>
-    <div class="w-hi">أهلًا وسهلًا فيك 👋</div>
+    <div class="w-hi">أهلًا وسهلًا فيك</div>
     <p class="w-sub">جاهز تمسك طرف الخيط وتتابع معاملة لآخرها؟</p>
     <button class="btn btn-p w-go" id="w-go">يلّا نبدأ</button>
     <div class="w-meta">تجربة تفاعلية قصيرة · دقيقتين</div>
@@ -251,6 +251,7 @@ const DEPT = {
   acc:    {label:'مراجعة حسابات',      dept:'قسم الحسابات', owner:'ليان عودة',  limit:8},
   deliver:{label:'تسليم المواطن',      dept:'خدمات الجمهور', owner:'منى صالح',   limit:4},
 };
+const PAUSE = '<svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z"/></svg>';
 const ICONS = {
   drop:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B1E22" stroke-width="2"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
   doc:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B1E22" stroke-width="2"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>',
@@ -365,13 +366,13 @@ const SCENES = [
       todo:'اضغط «إيقاف الساعة مع ذكر السبب» واختار سبب.'},
     screen(){
       const st = stage();
-      if(st.status==='paused') return `<div class="card"><div class="row"><b>${numTag()}</b><span class="badge b-pause">⏸ الساعة متوقفة</span></div>
+      if(st.status==='paused') return `<div class="card"><div class="row"><b>${numTag()}</b><span class="badge b-pause">الساعة متوقفة</span></div>
         <div class="steps"><div class="pr" style="margin-top:8px">سبب التوقف: ${S.reason}</div></div>
         <p class="sub" style="margin:8px 0 0">تم إشعار ${CITIZEN} بالسبب.</p></div>`;
       return `<h3>معاملة بانتظارك</h3><p class="sub">${st.dept} · ${st.owner}</p>
       <div class="card hl"><div class="row"><b>${SERVICES.find(s=>s.id===S.svc).name}</b><span class="badge b-prog">قيد المعالجة</span></div>
         <div class="lbl">${numTag()} · ${CITIZEN}</div>${timerView(st)}</div>
-      ${!S.pauseOpen?`<button class="btn btn-o pulse" data-act="openPause">⏸ إيقاف الساعة مع ذكر السبب</button>
+      ${!S.pauseOpen?`<button class="btn btn-o pulse" data-act="openPause">إيقاف الساعة مع ذكر السبب</button>
         <button class="btn btn-p" disabled title="بنجربها بعدين">إنجاز ونقل</button>`:
       `<div class="lbl" style="margin-bottom:6px">ليش بدك توقف المعاملة؟</div>
         ${REASONS.map((r,i)=>`<label class="opt ${S.reason===r?'on':''}"><input type="radio" name="r" data-act="reason" data-i="${i}" ${S.reason===r?'checked':''}>${r}</label>`).join('')}
@@ -387,7 +388,7 @@ const SCENES = [
       return trackView() + (S.reply?`<div class="reply"><b>ردك:</b> ${S.reply}</div>`:
       `<div class="card"><div class="lbl" style="margin-bottom:6px">رد سريع على ${stage().dept}</div>
         ${REPLIES.map((r,i)=>`<button class="btn btn-o" data-act="reply" data-i="${i}">${r}</button>`).join('')}</div>`)
-      + `<button class="btn btn-g" data-act="skipDay" style="margin-top:8px">⏩ مرّر يوم كامل</button>`;
+      + `<button class="btn btn-g" data-act="skipDay" style="margin-top:8px">مرّر يوم كامل</button>`;
     }
   },
   { // 6 استئناف ثم التأخير والتصعيد
@@ -397,14 +398,14 @@ const SCENES = [
       todo:'اضغط «استئناف»، بعدين قدّم الوقت لحد ما تتجاوز المهلة.'},
     screen(){
       const st = stage();
-      if(st.status==='paused') return `<div class="card hl"><div class="row"><b>${numTag()}</b><span class="badge b-pause">⏸ متوقفة</span></div>
+      if(st.status==='paused') return `<div class="card hl"><div class="row"><b>${numTag()}</b><span class="badge b-pause">متوقفة</span></div>
         <div class="reply" style="margin-top:8px"><b>رد ${CITIZEN}:</b> ${S.reply}</div></div>
-        <button class="btn btn-p pulse" data-act="resume">▶ استئناف المعاملة</button>`;
+        <button class="btn btn-p pulse" data-act="resume">استئناف المعاملة</button>`;
       return `<div class="card ${S.late?'':'hl'}"><div class="row"><b>${SERVICES.find(s=>s.id===S.svc).name}</b>
         <span class="badge ${S.late?'b-late':'b-prog'}">${S.late?'متأخرة':'قيد المعالجة'}</span></div>
         <div class="lbl">${numTag()} · ${st.owner}</div>${timerView(st)}</div>
         ${S.late?`<div class="card"><b>تم التصعيد تلقائيًا</b><p class="sub" style="margin:2px 0 0">وصل تنبيه لمدير البلدية، والمواطن عرف إن الدائرة والمدير تبلغوا.</p></div>`:
-        `<button class="btn btn-g pulse" data-act="tick">⏩ قدّم الوقت ساعتين</button>`}`;
+        `<button class="btn btn-g pulse" data-act="tick">قدّم الوقت ساعتين</button>`}`;
     }
   },
   { // 7 المدير
@@ -423,7 +424,7 @@ const SCENES = [
         <div class="lbl">${numTag()} · ${st.dept} · ${st.owner}</div>
         ${S.alerted?(S.mgrReply?`<div class="reply"><b>رد ${st.owner}:</b> ${S.mgrReply}</div>`:
           `<div class="waiting"><span class="spin"></span>تم التنبيه، بانتظار رد الدائرة…</div>`):
-          `<button class="btn btn-p pulse" data-act="alert" style="margin-top:10px">🔔 تنبيه ${st.dept}</button>`}
+          `<button class="btn btn-p pulse" data-act="alert" style="margin-top:10px">تنبيه ${st.dept}</button>`}
       </div>
       <div class="card"><div class="tbl-row"><span>طلب فحص عداد مياه</span><span class="badge b-late">+18 ساعة</span></div>
         <div class="tbl-row"><span>رخصة بناء جديد</span><span class="badge b-late">+2 ساعة</span></div></div>`;
@@ -465,7 +466,7 @@ function timerView(st){
   const used = st.used, lim = st.limit*60, pct = Math.min(100, used/lim*100);
   const cls = st.status==='paused'?'pause':(used>lim?'late':(used>=lim*.8?'warn':''));
   const rest = lim-used;
-  const txt = st.status==='paused' ? '⏸ الساعة متوقفة، هذا الوقت ما بينحسب تأخير'
+  const txt = st.status==='paused' ? 'الساعة متوقفة، هذا الوقت ما بينحسب تأخير'
     : rest>0 ? 'متبقي '+hrs(rest)+' ساعة' : 'تجاوز المدة بـ '+hrs(-rest)+' ساعة';
   return `<div class="timer"><div class="bar ${cls}"><span style="width:${pct}%"></span></div>
     <div class="row"><span>${txt}</span><span>${hrs(used)} / ${st.limit} ساعة</span></div></div>`;
@@ -475,7 +476,7 @@ function stepsView(){
   return `<ol class="steps">${S.stages.map((s,i)=>{
     let cls = s.status==='done'?'done':(i===ci?(s.status==='paused'?'paused':(s.used>s.limit*60?'late':'active')):'');
     const meta = s.status==='done' ? s.owner+' · أخذت '+hrs(s.used)+' ساعة' : s.dept+' · '+s.owner+' · المدة '+s.limit+' ساعة';
-    return `<li class="${cls}"><span class="dot">${s.status==='done'?'✓':(s.status==='paused'&&i===ci?'⏸':i+1)}</span>
+    return `<li class="${cls}"><span class="dot">${s.status==='done'?'✓':(s.status==='paused'&&i===ci?PAUSE:i+1)}</span>
       <b>${s.label}</b><small>${meta}</small>${s.status==='paused'&&i===ci?`<div class="pr">سبب التوقف: ${S.reason}</div>`:''}</li>`;
   }).join('')}</ol>`;
 }
@@ -518,9 +519,9 @@ function render(){
   <div class="stage">
     <div class="phone">
       <div class="p-head"><div class="who"><span class="avatar">${r.av}</span><span><b>${r.name}</b><small>${r.sub}</small></span></div>
-        <span class="clock">🕘 ${fmtTime(S.now)}</span></div>
+        <span class="clock">${fmtTime(S.now)}</span></div>
       <div class="role-strip ${r.strip}">${r.label}</div>
-      <div class="p-body">${S.toast?`<div class="toast k-${S.toast.kind}"><span class="ic">${{info:'i',ok:'✓',warn:'!',bad:'!',pause:'⏸'}[S.toast.kind]}</span><span><b>${S.toast.title}</b>${S.toast.text}</span></div>`:''}${sc.screen()}</div>
+      <div class="p-body">${S.toast?`<div class="toast k-${S.toast.kind}"><span class="ic">${{info:'i',ok:'✓',warn:'!',bad:'!',pause:PAUSE}[S.toast.kind]}</span><span><b>${S.toast.title}</b>${S.toast.text}</span></div>`:''}${sc.screen()}</div>
     </div>
     <aside class="coach">
       <div class="step-no">الخطوة ${S.scene} من ${total}</div>
